@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Siparişi Tamamla | Motto Coffee</title>
+  <meta name="description" content="Motto Coffee sipariş bilgileri ve ödeme sayfası.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Üst menü: tüm sayfalarda aynı (ortak menü) -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark motto-nav" aria-label="Ana menü">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><img src="images/logo.svg" alt="Motto Coffee ana sayfa" width="60" height="60"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="anaMenu">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="menu.html">Menü</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#subeler">Şubelerimiz</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#hakkimizda">Hakkımızda</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#iletisim">İletişim</a></li>
+          </ul>
+          <div class="d-flex align-items-center ikonlar">
+            <a class="ikon-btn" href="giris.html" aria-label="Giriş yap">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+            </a>
+            <a class="ikon-btn" href="menu.html#favoriler" aria-label="Favorilerim">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.7-8 11-8 11z"/></svg>
+            </a>
+            <a class="ikon-btn" href="odeme.html" aria-label="Sepetim ve sipariş">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+              <span class="rozet sepet-sayi" hidden>0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container bolum">
+    <h1 class="mb-4" style="font-size:2.6rem; color:var(--espresso)">Siparişi Tamamla</h1>
+    <ol class="adimlar list-unstyled" aria-label="Sipariş adımları">
+      <li class="adim bitti"><span>1</span>Sepet</li><li class="adim-cizgi" aria-hidden="true"></li>
+      <li class="adim aktif" aria-current="step"><span>2</span>Sipariş bilgileri</li><li class="adim-cizgi" aria-hidden="true"></li>
+      <li class="adim"><span>3</span>Ödeme</li>
+    </ol>
+
+    <div id="bosSepet" class="alert alert-warning" hidden>Sepetiniz boş. <a href="menu.html" class="alert-link">Menüye göz atın</a> ve içecek ekleyin.</div>
+
+    <section id="siparisBasari" class="kutu text-center" aria-live="polite" hidden>
+      <h2>Siparişin alındı!</h2>
+      <p class="mb-1">Sipariş numaran: <strong id="siparisNo"></strong></p>
+      <p class="mb-3">Ödenen tutar: <strong id="basariToplam"></strong> (Bu bir demo siparişidir, gerçek ödeme alınmadı.)</p>
+      <a href="menu.html" class="btn btn-motto">Menüye dön</a>
+    </section>
+
+    <div class="row g-4" id="odemeKap">
+      <div class="col-lg-8">
+        <form id="odemeFormu" novalidate>
+          <section class="kutu mb-4" aria-labelledby="sb">
+            <h2 id="sb">Sipariş bilgileri</h2>
+            <div class="row">
+              <div class="col-md-6"><div class="mb-3">
+              <label for="oAd" class="form-label">Ad Soyad</label>
+              <input type="text" id="oAd" class="form-control" placeholder="Adın Soyadın" autocomplete="name">
+              <div class="invalid-feedback"></div>
+            </div></div>
+              <div class="col-md-6"><div class="mb-3">
+              <label for="oTel" class="form-label">Telefon</label>
+              <input type="tel" id="oTel" class="form-control" placeholder="05xx xxx xx xx" autocomplete="tel">
+              <div class="invalid-feedback"></div>
+            </div></div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="oSube" class="form-label">Teslim alınacak şube</label>
+                  <select id="oSube" class="form-select">
+                    <option value="" selected>Şube seçin</option>
+                    <option>Motto Kadıköy</option><option>Motto Beşiktaş</option><option>Motto Üsküdar</option>
+                  </select>
+                  <div class="invalid-feedback"></div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="oZaman" class="form-label">Teslim zamanı</label>
+                  <select id="oZaman" class="form-select"><option>En kısa sürede</option><option>15 dakika sonra</option><option>30 dakika sonra</option></select>
+                  <div class="invalid-feedback"></div>
+                </div>
+              </div>
+            </div>
+            <div class="mb-0">
+              <label for="oNot" class="form-label">Sipariş notu (isteğe bağlı)</label>
+              <input type="text" id="oNot" class="form-control" placeholder="Örn. az şekerli olsun">
+            </div>
+          </section>
+
+          <section class="kutu" aria-labelledby="ob">
+            <h2 id="ob">Ödeme yöntemi</h2>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6"><label class="odeme-secenek"><input type="radio" name="odemeYontemi" id="yontemKart" value="kart" checked> Kredi / Banka kartı</label></div>
+              <div class="col-md-6"><label class="odeme-secenek"><input type="radio" name="odemeYontemi" id="yontemSube" value="sube"> Şubede öde</label></div>
+            </div>
+            <div id="kartAlanlari">
+              <div class="mb-3">
+              <label for="kartAd" class="form-label">Kart üzerindeki isim</label>
+              <input type="text" id="kartAd" class="form-control" placeholder="Ad Soyad" autocomplete="cc-name">
+              <div class="invalid-feedback"></div>
+            </div>
+              <div class="mb-3">
+              <label for="kartNo" class="form-label">Kart numarası</label>
+              <input type="text" id="kartNo" class="form-control" placeholder="0000 0000 0000 0000" autocomplete="cc-number">
+              <div class="invalid-feedback"></div>
+            </div>
+              <div class="row">
+                <div class="col-6"><div class="mb-3">
+              <label for="kartSkt" class="form-label">Son kullanma tarihi</label>
+              <input type="text" id="kartSkt" class="form-control" placeholder="AA/YY" autocomplete="cc-exp">
+              <div class="invalid-feedback"></div>
+            </div></div>
+                <div class="col-6"><div class="mb-3">
+              <label for="kartCvv" class="form-label">CVV</label>
+              <input type="text" id="kartCvv" class="form-control" placeholder="000" autocomplete="cc-csc">
+              <div class="invalid-feedback"></div>
+            </div></div>
+              </div>
+            </div>
+          </section>
+          <div id="formMesaj" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+
+      <aside class="col-lg-4" aria-labelledby="ozet">
+        <div class="kutu">
+          <h2 id="ozet">Sipariş özeti</h2>
+          <ul id="ozetListe" class="list-unstyled mb-3"></ul>
+          <div class="d-flex justify-content-between mb-2"><span>Ara toplam</span><span id="araToplam">0 ₺</span></div>
+          <div id="indirimSatir" class="d-flex justify-content-between mb-2 text-success" hidden><span>Üye indirimi (%10)</span><span id="indirim">0 ₺</span></div>
+          <div class="d-flex justify-content-between ozet-toplam pt-2 border-top"><span>Toplam</span><span id="genelToplam">0 ₺</span></div>
+          <button type="submit" form="odemeFormu" class="btn btn-motto w-100 mt-3">Siparişi Onayla</button>
+          <p class="small text-muted text-center mt-3 mb-0">Bu bir demo sayfasıdır, kart bilgileri kaydedilmez ve gerçek ödeme alınmaz.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Alt bilgi: ana sayfa, menü ve ödeme sayfalarında aynı -->
+  <footer class="motto-footer" id="iletisim">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-md-3">
+          <h2>Motto Coffee</h2>
+          <ul>
+            <li><a href="index.html#hakkimizda">Hakkımızda</a></li>
+            <li><a href="index.html#subeler">Şubelerimiz</a></li>
+            <li><a href="menu.html">Menü</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2>Hesabım</h2>
+          <ul>
+            <li><a href="giris.html">Giriş yap</a></li>
+            <li><a href="kayit.html">Üye ol</a></li>
+            <li><a href="menu.html#favoriler">Favorilerim</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-6">
+          <h2>İletişim</h2>
+          <ul>
+            <li>E-posta: merhaba@motto-coffee.example</li>
+            <li>Telefon: 0 (212) 000 00 00</li>
+            <li>Her gün 08:00 – 23:00</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-not">© 2026 Motto Coffee. Bu site, Web Programlama dersi için hazırlanmış kurgusal bir markadır.</p>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/urunler.js"></script>
+  <script src="js/ortak.js"></script>
+  <script src="js/dogrulama.js"></script>
+  <script src="js/odeme.js"></script>
+</body>
+</html>
