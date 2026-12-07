@@ -2,7 +2,7 @@
 
 Web Programlama dersi (MBLP213) dönem sonu projesi. Motto Coffee, 2000’den beri hizmet veren **kurgusal** bir kahve zincirinin tanıtım, menü ve sipariş sitesidir.
 
-**Canlı site:** https://KULLANICIADI.github.io/mottocoffee/
+**Canlı site:** https://snodabasii.github.io/mottocoffee/
 <!-- Yukarıdaki bağlantıda KULLANICIADI yerine kendi GitHub kullanıcı adını yaz -->
 
 ## Amaç ve hedef kullanıcı
