@@ -38,11 +38,14 @@ mottocoffee/
 
 ## Ekran görüntüleri
 <img width="1897" height="911" alt="{682F5D16-07E7-4B87-BC34-64C82AB50812}" src="https://github.com/user-attachments/assets/250ca9be-2d9d-48d1-b835-7993453595e1" />
+Ana sayfa 
 <img width="1894" height="911" alt="{F79F8B46-6D05-4E20-BB39-E0B739E3EE3D}" src="https://github.com/user-attachments/assets/84e9c798-1a7d-42e0-9b84-67c80d233dda" />
+Menü sayfası
 
 
 ## Ne yapmak istedim, neyle karşılaştım, nasıl çözdüm?
 Başta sadece menü sayfası yapmayı düşünüyordum, çünkü örnek aldığım kahve sitelerinde satış yoktu, sipariş vermek isteyenleri uygulamaya yönlendiriyorlardı. Sonra sepet ve sipariş sayfasını da ekledim. Tasarımı önce Figma'da çizdim, sonra kodladım.
+
 En çok telefon görünümünde zorlandım. Reklam resmi küçük ekranda kesiliyordu, kartlardaki kalp simgesi de küçük kalıyordu. Resmin boyutunu ekrana göre ayarlayıp kalbe sabit boyut verince düzeldi. Siteyi GitHub'a yüklerken de klasörler dağıldığı için sayfa bozuk göründü, GitHub Desktop ile yükleyince düzeldi.
 
 ## Not
